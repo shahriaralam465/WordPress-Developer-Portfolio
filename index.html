@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shahriar Alam — WordPress Systems &amp; AI Web Developer</title>
+  <meta
+    name="description"
+    content="Shahriar Alam Soikot — WordPress Systems Engineer (JetEngine, Crocoblock, ACF, Elementor Pro), AI Plugin Developer, and Frontend Specialist building fast, scalable websites."
+  />
+  <meta name="theme-color" content="#0F1013" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-v3-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+          return;
+        }
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        document.documentElement.setAttribute('data-theme', prefersLight ? 'light' : 'dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <meta property="og:title" content="Shahriar Alam — WordPress Systems &amp; AI Web Developer" />
+  <meta
+    property="og:description"
+    content="Building dynamic WordPress platforms (JetEngine, CPTs, ACF, Crocoblock), custom AI WordPress plugins, and clean frontend websites for agencies and businesses."
+  />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="topbar" id="siteHeader">
+    <div class="container topbar__inner">
+      <button
+        type="button"
+        class="brand-mark"
+        id="openDossierBtn"
+        aria-haspopup="dialog"
+        aria-controls="dossierModal"
+        title="Open developer profile"
+      >
+        <img
+          src="assets/shahriar-headshot.jpg"
+          alt="Shahriar Alam"
+          class="brand-mark__avatar"
+          width="36"
+          height="36"
+        />
+        <span class="brand-mark__text">
+          <strong>Shahriar Alam</strong>
+          <span>WordPress &amp; AI Web Developer</span>
+        </span>
+      </button>
+
+      <nav class="topbar__nav" aria-label="Primary Navigation">
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#process" class="nav-link">Process</a>
+        <a href="#testimonials" class="nav-link">Reviews</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <button
+          type="button"
+          class="icon-square"
+          id="themeToggleBtn"
+          aria-label="Toggle daylight and charcoal theme"
+          title="Switch Daylight / Dark theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="assets/K-M-Shahriar-Alam-Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--outline btn--sm topbar__resume"
+        >
+          Resume &#8599;
+        </a>
+
+        <a href="#hire" class="btn btn--cobalt btn--sm topbar__cta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Start Project</span>
+        </a>
+
+        <button
+          type="button"
+          class="icon-square mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="15" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-backdrop" id="mobileDrawer" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+      <div class="drawer-header">
+        <div class="drawer-brand">
+          <img
+            src="assets/shahriar-headshot.jpg"
+            alt="Shahriar Alam"
+            width="42"
+            height="42"
+          />
+          <div>
+            <strong>Shahriar Alam</strong>
+            <span>WordPress &amp; AI Web Developer</span>
+          </div>
+        </div>
+        <button type="button" class="icon-square" id="closeDrawerBtn" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="drawer-nav" aria-label="Mobile Links">
+        <a href="#work" class="drawer-link"><span>01</span>Selected Work</a>
+        <a href="#services" class="drawer-link"><span>02</span>Services</a>
+        <a href="#process" class="drawer-link"><span>03</span>Process</a>
+        <a href="#testimonials" class="drawer-link"><span>04</span>Client Reviews</a>
+        <a href="#about" class="drawer-link"><span>05</span>About &amp; Stack</a>
+        <a href="#hire" class="drawer-link"><span>06</span>Start a Project</a>
+      </nav>
+
+      <div class="drawer-cta">
+        <a href="#hire" class="btn btn--cobalt btn--full">Start a Project</a>
+        <a
+          href="assets/K-M-Shahriar-Alam-Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--outline btn--full"
+        >
+          Download Resume (PDF)
+        </a>
+      </div>
+
+      <div class="drawer-socials">
+        <a href="https://github.com/shahriaralam465" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/k-m-shahriar-alam-2327a3383/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.facebook.com/k.m.shahriaralamsoikot/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://t.me/soikot51" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- SINGLE-SCREEN HERO -->
+    <section class="hero" id="heroSection" aria-labelledby="heroHeading">
+      <div class="hero__backdrop" aria-hidden="true">
+        <canvas class="hero-cube-canvas" id="heroCubeCanvas"></canvas>
+      </div>
+      <div class="container hero__grid">
+        <div class="hero__left reveal">
+          <div class="hero-top-proof">
+            <a href="#testimonials" class="review-chip" title="Read client reviews">
+              <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span>30+ · 4.9&#9733; Clients</span>
+            </a>
+            <span class="status-tag">
+              <span class="live-dot" aria-hidden="true"></span>
+              Available for Freelance &amp; Agency Work
+            </span>
+          </div>
+
+          <h1 class="hero__headline" id="heroHeading">
+            WordPress systems,<br />
+            <span class="typing-line">built with <span class="headline-accent typing-clip" id="kineticWord">JetEngine</span></span><br />
+            &amp; AI-powered plugins.
+          </h1>
+
+          <p class="hero__lead">
+            I’m <strong>Shahriar Alam Soikot</strong> — a WordPress &amp; Frontend Developer with 3+ years of production experience. I engineer dynamic websites with <strong>JetEngine, Crocoblock, CPTs, ACF &amp; Elementor Pro</strong>, build <strong>custom AI WordPress plugins</strong>, and ship fast <strong>Shopify &amp; Wix</strong> sites.
+          </p>
+
+          <div class="stack-tags stack-tags--icons hero__stack">
+            <span class="eco-pill" title="WordPress Core">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-8.5 10a8.5 8.5 0 0 1 .7-3.4l3.9 10.6A8.5 8.5 0 0 1 3.5 12zm8.5 8.5a8.5 8.5 0 0 1-2.4-.35l2.55-7.4 2.6 7.15a.8.8 0 0 0 .1.18A8.5 8.5 0 0 1 12 20.5zm1.16-12.5c.51-.03.97-.08.97-.08.46-.05.4-.72-.06-.7 0 0-1.38.11-2.27.11-.84 0-2.25-.11-2.25-.11-.46-.03-.52.67-.06.7 0 0 .43.05.89.08l1.33 3.64-1.87 5.6L7.02 8c.51-.03.97-.08.97-.08.46-.05.4-.72-.06-.7 0 0-1.38.11-2.27.11h-.55A8.5 8.5 0 0 1 18 5.95a2.1 2.1 0 0 0-1.57.68 2.27 2.27 0 0 0-.62 1.56c0 .7.4 1.3.82 1.98.32.56.7 1.28.7 2.32 0 .72-.28 1.55-.64 2.71l-.84 2.81-3.04-9.03zm4.74 11.4 2.58-7.46c.48-1.2.64-2.16.64-3.01 0-.31-.02-.6-.06-.87A8.47 8.47 0 0 1 17.9 19.4z"/></svg>
+              WordPress
+            </span>
+            <span class="eco-pill eco-pill--jet" title="JetEngine & Crocoblock">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              JetEngine
+            </span>
+            <span class="eco-pill eco-pill--acf" title="ACF Pro & Custom Post Types">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H6a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h2"/><path d="M16 3h2a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-2"/></svg>
+              ACF &amp; CPT
+            </span>
+            <span class="eco-pill eco-pill--el" title="Elementor Pro">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h3v16H4V4zm6 0h10v3H10V4zm0 6.5h10v3H10v-3zM10 17h10v3H10v-3z"/></svg>
+              Elementor Pro
+            </span>
+            <span class="eco-pill eco-pill--ai" title="AI WordPress Plugins">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+              AI Plugin Dev
+            </span>
+            <span class="eco-pill" title="WooCommerce & Shopify">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              Woo &amp; Shopify
+            </span>
+          </div>
+
+          <div class="hero__actions">
+            <a href="#work" class="btn btn--outline btn--lg">
+              <span>View Work (16)</span>
+            </a>
+            <a href="#about" class="btn btn--outline btn--lg">
+              <span>About Me</span>
+            </a>
+            <button type="button" class="copy-pill copy-email-btn" data-copy="shahriaralam798@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>shahriaralam798@gmail.com</span>
+            </button>
+            <div class="hero-socials-inline">
+              <a href="https://github.com/shahriaralam465" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">GH</a>
+              <a href="https://www.linkedin.com/in/k-m-shahriar-alam-2327a3383/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">IN</a>
+              <a href="https://t.me/soikot51" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">TG</a>
+            </div>
+          </div>
+
+          <div class="hero__metrics hero__metrics--open">
+            <div class="stat-open">
+              <strong>3+ yrs</strong>
+              <span>WordPress &amp; Frontend</span>
+            </div>
+            <div class="stat-open">
+              <strong>30+</strong>
+              <span>Shipped Websites</span>
+            </div>
+            <div class="stat-open">
+              <strong>JetEngine + AI</strong>
+              <span>CPTs &amp; Custom Plugins</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="hero-portrait-stage">
+            <img
+              src="assets/shahriar-hero.jpg"
+              alt="Portrait of Shahriar Alam Soikot"
+              class="hero-portrait-img"
+            />
+          </div>
+          <a href="#hire" class="btn btn--cobalt btn--lg hero-portrait-cta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Schedule a Call</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO SHOWCASE (#work) -->
+    <section class="section" id="work" aria-labelledby="workHeading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow">01 / SELECTED WORK</span>
+            <h2 class="section-heading" id="workHeading">Live client websites &amp; case studies</h2>
+            <p class="section-sub">
+              Curated production builds spanning AI SaaS platforms, JetEngine custom post type directories, corporate portals, and agency launches. Click <strong>More Info</strong> for full case studies.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">
+              All <span>16</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="ai" role="tab" aria-selected="false">
+              AI &amp; SaaS <span>03</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="finance" role="tab" aria-selected="false">
+              Finance &amp; Legal <span>05</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="lifestyle" role="tab" aria-selected="false">
+              Health &amp; Hospitality <span>04</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="agency" role="tab" aria-selected="false">
+              Agency &amp; Platforms <span>04</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hydrated cleanly by script.js (8 initial + 2-card half-peek row + Load More +8) -->
+        <div class="work-grid" id="portfolioGrid"></div>
+
+        <div class="load-more-wrap" id="loadMoreWrap" hidden>
+          <button type="button" class="btn btn--cobalt btn--lg load-more-btn" id="loadMoreBtn">
+            <span id="loadMoreText">Load More Projects (+8)</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+          </button>
+          <p class="mono-meta load-more-count" id="loadMoreCount">Showing 8 of 16 websites</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION (#services) -->
+    <section class="section section--tinted" id="services" aria-labelledby="servicesHeading">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <span class="section-eyebrow">02 / SERVICES</span>
+            <h2 class="section-heading" id="servicesHeading">What I can build for you</h2>
+          </div>
+          <p class="section-sub">
+            From dynamic Crocoblock &amp; JetEngine architectures to custom AI-powered plugins and clean frontend builds.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-card__top">
+              <div class="service-icon-group">
+                <span class="eco-icon-box eco-icon-box--wp" title="WordPress">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-8.5 10a8.5 8.5 0 0 1 .7-3.4l3.9 10.6A8.5 8.5 0 0 1 3.5 12zm8.5 8.5a8.5 8.5 0 0 1-2.4-.35l2.55-7.4 2.6 7.15a.8.8 0 0 0 .1.18A8.5 8.5 0 0 1 12 20.5zm1.16-12.5c.51-.03.97-.08.97-.08.46-.05.4-.72-.06-.7 0 0-1.38.11-2.27.11-.84 0-2.25-.11-2.25-.11-.46-.03-.52.67-.06.7 0 0 .43.05.89.08l1.33 3.64-1.87 5.6L7.02 8c.51-.03.97-.08.97-.08.46-.05.4-.72-.06-.7 0 0-1.38.11-2.27.11h-.55A8.5 8.5 0 0 1 18 5.95a2.1 2.1 0 0 0-1.57.68 2.27 2.27 0 0 0-.62 1.56c0 .7.4 1.3.82 1.98.32.56.7 1.28.7 2.32 0 .72-.28 1.55-.64 2.71l-.84 2.81-3.04-9.03zm4.74 11.4 2.58-7.46c.48-1.2.64-2.16.64-3.01 0-.31-.02-.6-.06-.87A8.47 8.47 0 0 1 17.9 19.4z"/></svg>
+                </span>
+                <span class="eco-icon-box eco-icon-box--jet" title="JetEngine & Crocoblock">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </span>
+                <span class="eco-icon-box eco-icon-box--acf" title="ACF Pro">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H6a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h2"/><path d="M16 3h2a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-2"/></svg>
+                </span>
+                <span class="eco-icon-box eco-icon-box--el" title="Elementor Pro">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h3v16H4V4zm6 0h10v3H10V4zm0 6.5h10v3H10v-3zM10 17h10v3H10v-3z"/></svg>
+                </span>
+              </div>
+              <span class="service-num">01</span>
+            </div>
+            <h3>Custom WordPress, JetEngine &amp; ACF Builds</h3>
+            <p>
+              Full WordPress architecture beyond basic templates — custom post types, dynamic listings, relationships, smart filters, and Elementor Pro systems.
+            </p>
+            <ul class="check-list">
+              <li>JetEngine &amp; complete Crocoblock ecosystem</li>
+              <li>Custom Post Types, Taxonomies &amp; ACF Pro</li>
+              <li>Elementor Pro Theme Builder &amp; WooCommerce</li>
+            </ul>
+            <a href="#hire" class="service-link select-service-link" data-service="WordPress, JetEngine & ACF Development">
+              Request estimate <span>&#8594;</span>
+            </a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__top">
+              <div class="service-icon-group">
+                <span class="eco-icon-box eco-icon-box--ai" title="AI Integration & Plugins">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+                </span>
+                <span class="eco-icon-box eco-icon-box--wp" title="Custom WordPress Plugin">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </span>
+              </div>
+              <span class="service-num">02</span>
+            </div>
+            <h3>AI Plugin Development &amp; Integrations</h3>
+            <p>
+              Practical AI built straight into WordPress — custom plugins, LLM-powered assistants, smart site search, automated content tools, and API webhooks.
+            </p>
+            <ul class="check-list">
+              <li>Custom WordPress plugin architecture (PHP / REST / JS)</li>
+              <li>OpenAI &amp; LLM API bridges inside WP admin &amp; frontend</li>
+              <li>Modern AI-accelerated development workflows</li>
+            </ul>
+            <a href="#hire" class="service-link select-service-link" data-service="AI WordPress Plugin & Integration">
+              Request estimate <span>&#8594;</span>
+            </a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__top">
+              <div class="service-icon-group">
+                <span class="eco-icon-box eco-icon-box--woo" title="Shopify & E-Commerce">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </span>
+                <span class="eco-icon-box eco-icon-box--el" title="Figma to Responsive Web">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </span>
+              </div>
+              <span class="service-num">03</span>
+            </div>
+            <h3>Figma-to-Web, Shopify, Wix &amp; Maintenance</h3>
+            <p>
+              Pixel-accurate responsive frontend builds, eCommerce storefronts, white-label agency handoffs, speed tuning, and on-demand support.
+            </p>
+            <ul class="check-list">
+              <li>Figma / XD to WordPress, HTML, CSS &amp; JS</li>
+              <li>Shopify &amp; Wix Studio high-converting stores</li>
+              <li>Core Web Vitals speed tuning &amp; bug fixes</li>
+            </ul>
+            <a href="#hire" class="service-link select-service-link" data-service="Figma-to-Web, Shopify / Wix & Maintenance">
+              Request estimate <span>&#8594;</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-STEP PROCESS (#process) -->
+    <section class="section" id="process" aria-labelledby="processHeading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow">03 / WORKFLOW</span>
+            <h2 class="section-heading" id="processHeading">Simple, transparent 5-step process</h2>
+            <p class="section-sub">
+              Clear communication from first message to staging approval and launch.
+            </p>
+          </div>
+        </div>
+
+        <ol class="process-grid">
+          <li class="step-card reveal">
+            <div class="step-card__meta">
+              <span class="step-index">01</span>
+              <span class="step-tag">Day 1</span>
+            </div>
+            <h3>Brief</h3>
+            <p>Submit the contact form below or send your Figma link and goals directly.</p>
+          </li>
+
+          <li class="step-card reveal">
+            <div class="step-card__meta">
+              <span class="step-index">02</span>
+              <span class="step-tag">Quote</span>
+            </div>
+            <h3>Scope</h3>
+            <p>Get a clear technical breakdown, timeline, and straightforward pricing.</p>
+          </li>
+
+          <li class="step-card reveal">
+            <div class="step-card__meta">
+              <span class="step-index">03</span>
+              <span class="step-tag">Kickoff</span>
+            </div>
+            <h3>Plan</h3>
+            <p>Confirm data architecture (CPTs, fields, AI logic) and reserve your build slot.</p>
+          </li>
+
+          <li class="step-card reveal">
+            <div class="step-card__meta">
+              <span class="step-index">04</span>
+              <span class="step-tag">Build</span>
+            </div>
+            <h3>Develop</h3>
+            <p>Clean build across WordPress, JetEngine, custom plugins, Shopify, or Wix.</p>
+          </li>
+
+          <li class="step-card reveal">
+            <div class="step-card__meta">
+              <span class="step-index">05</span>
+              <span class="step-tag">Launch</span>
+            </div>
+            <h3>Deliver</h3>
+            <p>Review on staging, verify mobile &amp; Core Web Vitals, and launch cleanly.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTRAST INK BAND: TESTIMONIALS (#testimonials) -->
+    <section class="section section--ink" id="testimonials" aria-labelledby="testimonialsHeading">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <span class="section-eyebrow section-eyebrow--light">04 / CLIENT REVIEWS</span>
+            <h2 class="section-heading section-heading--light" id="testimonialsHeading">
+              Verified client feedback
+            </h2>
+          </div>
+          <div class="ink-rating-pill">
+            <span class="stars" aria-label="4.9 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span>4.9★ Fiverr &amp; Direct Client Reviews</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-marquee" aria-label="Client testimonials carousel">
+        <div class="reviews-track" id="reviewsTrack"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT & CORE CAPABILITIES (#about) -->
+    <section class="section" id="about" aria-labelledby="aboutHeading">
+      <div class="container about-split">
+        <div class="about-panel reveal">
+          <span class="section-eyebrow">05 / ABOUT SHAHRIAR</span>
+          <h2 class="section-heading" id="aboutHeading">
+            Full-stack WordPress<br />
+            &amp; systems powered by<br />
+            <span class="cobalt-inline typing-clip" id="aboutSkillCycle">JetEngine</span>
+          </h2>
+          <p class="about-copy">
+            I’m a WordPress &amp; Frontend Developer excited about where modern web engineering is heading. Beyond visual builders, I architect scalable websites with <strong>JetEngine, Crocoblock, Custom Post Types &amp; ACF</strong>, and actively build <strong>AI-powered WordPress plugins</strong> so client platforms automate work and adapt fast.
+          </p>
+
+          <div class="about-badge-card">
+            <img
+              src="assets/shahriar-headshot.jpg"
+              alt="Shahriar Alam"
+              width="56"
+              height="56"
+            />
+            <div>
+              <strong>Shahriar Alam Soikot</strong>
+              <span>WordPress Systems · AI Plugins · Banasree, Dhaka, Bangladesh</span>
+            </div>
+          </div>
+
+          <div class="about-actions">
+            <a href="#hire" class="btn btn--cobalt">Start a conversation</a>
+            <a
+              href="assets/K-M-Shahriar-Alam-Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline"
+            >
+              View Resume PDF &#8599;
+            </a>
+          </div>
+        </div>
+
+        <div class="principles-list">
+          <article class="principle-card reveal">
+            <span class="principle-icon eco-icon-box--jet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            <div>
+              <h3>JetEngine, Crocoblock &amp; Custom Post Types</h3>
+              <p>My core WordPress focus: custom post types (CPTs), custom fields (ACF &amp; JetEngine), relations, dynamic listings, AJAX smart filters, and scalable client directories.</p>
+            </div>
+          </article>
+
+          <article class="principle-card reveal">
+            <span class="principle-icon eco-icon-box--ai" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+            </span>
+            <div>
+              <h3>AI Plugin Development &amp; Automation</h3>
+              <p>Building custom WordPress AI plugins, LLM API bridges, automated content/support tools, and modern AI-assisted development workflows as web tech evolves.</p>
+            </div>
+          </article>
+
+          <article class="principle-card reveal">
+            <span class="principle-icon eco-icon-box--wp" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-8.5 10a8.5 8.5 0 0 1 .7-3.4l3.9 10.6A8.5 8.5 0 0 1 3.5 12zm8.5 8.5a8.5 8.5 0 0 1-2.4-.35l2.55-7.4 2.6 7.15a.8.8 0 0 0 .1.18A8.5 8.5 0 0 1 12 20.5zm1.16-12.5c.51-.03.97-.08.97-.08.46-.05.4-.72-.06-.7 0 0-1.38.11-2.27.11-.84 0-2.25-.11-2.25-.11-.46-.03-.52.67-.06.7 0 0 .43.05.89.08l1.33 3.64-1.87 5.6L7.02 8c.51-.03.97-.08.97-.08.46-.05.4-.72-.06-.7 0 0-1.38.11-2.27.11h-.55A8.5 8.5 0 0 1 18 5.95a2.1 2.1 0 0 0-1.57.68 2.27 2.27 0 0 0-.62 1.56c0 .7.4 1.3.82 1.98.32.56.7 1.28.7 2.32 0 .72-.28 1.55-.64 2.71l-.84 2.81-3.04-9.03zm4.74 11.4 2.58-7.46c.48-1.2.64-2.16.64-3.01 0-.31-.02-.6-.06-.87A8.47 8.47 0 0 1 17.9 19.4z"/></svg>
+            </span>
+            <div>
+              <h3>Complete WordPress &amp; Elementor Pro Systems</h3>
+              <p>From custom theme templates and WooCommerce checkouts to Figma-to-Elementor agency white-label builds — lightweight, responsive, and effortless to edit.</p>
+            </div>
+          </article>
+
+          <article class="principle-card reveal">
+            <span class="principle-icon eco-icon-box--acf" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H6a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h2"/><path d="M16 3h2a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-2"/></svg>
+            </span>
+            <div>
+              <h3>ACF Pro &amp; Frontend Engineering</h3>
+              <p>Structured ACF custom schemas paired with semantic HTML, modern CSS, JS interactivity, plus Shopify and Wix Studio builds when clients need them.</p>
+            </div>
+          </article>
+
+          <article class="principle-card reveal">
+            <span class="principle-icon eco-icon-box--el" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h3v16H4V4zm6 0h10v3H10V4zm0 6.5h10v3H10v-3zM10 17h10v3H10v-3z"/></svg>
+            </span>
+            <div>
+              <h3>Speed, Security &amp; Maintainability</h3>
+              <p>Clean DOM markup, WebP asset compression, Core Web Vitals optimization, and solid security hygiene so teams scale with confidence.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRECT WEBSITE CONTACT FORM (#hire) -->
+    <section class="section section--tinted" id="hire" aria-labelledby="hireHeading">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-panel__info">
+            <span class="section-eyebrow">06 / CONTACT</span>
+            <h2 class="section-heading" id="hireHeading">Let’s build something useful</h2>
+            <p class="section-sub">
+              Need a JetEngine custom post type platform, an AI WordPress plugin, a Figma-to-Elementor build, or ongoing technical help? Send your message directly using the form.
+            </p>
+
+            <div class="direct-links">
+              <a href="mailto:shahriaralam798@gmail.com" class="direct-row">
+                <span class="mono-meta">EMAIL</span>
+                <strong>shahriaralam798@gmail.com</strong>
+              </a>
+              <a href="https://t.me/soikot51" target="_blank" rel="noopener noreferrer" class="direct-row">
+                <span class="mono-meta">TELEGRAM</span>
+                <strong>@soikot51</strong>
+              </a>
+              <a href="https://www.facebook.com/k.m.shahriaralamsoikot/" target="_blank" rel="noopener noreferrer" class="direct-row">
+                <span class="mono-meta">FACEBOOK</span>
+                <strong>Shahriar Alam Soikot</strong>
+              </a>
+            </div>
+          </div>
+
+          <form class="brief-card" id="briefForm" novalidate>
+            <div class="brief-card__head">
+              <strong>Send a Direct Message</strong>
+              <span>Submits directly to Shahriar’s inbox — usually replies within a few hours</span>
+            </div>
+
+            <!-- Spam honeypot for FormSubmit -->
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="briefName">Name *</label>
+                <input type="text" id="briefName" name="name" placeholder="e.g. Alex Morgan" required />
+              </div>
+              <div class="form-field">
+                <label for="briefSubject">Subject *</label>
+                <input type="text" id="briefSubject" name="subject" placeholder="e.g. JetEngine Website / AI Plugin" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="briefPhone">Phone *</label>
+                <input type="tel" id="briefPhone" name="phone" placeholder="+880 1860-526651" required />
+              </div>
+              <div class="form-field">
+                <label for="briefEmail">Email *</label>
+                <input type="email" id="briefEmail" name="email" placeholder="you@company.com" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="briefDetails">Message *</label>
+              <textarea
+                id="briefDetails"
+                name="message"
+                rows="4"
+                placeholder="Tell me about your project goals, JetEngine / AI plugin needs, or timeline..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-feedback" id="formStatus" role="status" aria-live="polite" hidden></div>
+
+            <div class="brief-actions">
+              <button type="submit" class="btn btn--cobalt" id="submitBriefBtn">
+                <span id="submitBriefLabel">Send Message</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+              <button type="button" class="btn btn--outline" id="copyBriefBtn">Copy Details</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>
+        &copy; <span id="currentYear">2026</span> All rights reserved ·
+        <a href="#top" class="inline-link">Shahriar Alam</a>
+      </p>
+
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/k.m.shahriaralamsoikot/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://github.com/shahriaralam465" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/k-m-shahriar-alam-2327a3383/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://t.me/soikot51" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROFILE DOSSIER MODAL -->
+  <div class="modal-backdrop" id="dossierModal" hidden>
+    <div class="modal-shell">
+      <button type="button" class="modal-close-outer" id="closeDossierBtn" aria-label="Close profile dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
+
+      <div class="dossier-head">
+        <img
+          src="assets/shahriar-headshot.jpg"
+          alt="Shahriar Alam Soikot"
+          width="68"
+          height="68"
+        />
+        <div>
+          <span class="mono-meta">DEVELOPER PROFILE</span>
+          <h3 id="dossierTitle">Shahriar Alam Soikot</h3>
+          <p class="cobalt-inline">WordPress (JetEngine · ACF) · AI Plugins · Frontend</p>
+          <small>Banasree, Dhaka, Bangladesh · Remote Worldwide</small>
+        </div>
+      </div>
+
+      <p class="dossier-bio">
+        WordPress &amp; Frontend Engineer focused on scalable custom post type systems (JetEngine, Crocoblock, ACF), Elementor Pro, WooCommerce, Shopify, Wix, and AI-powered WordPress plugin development.
+      </p>
+
+      <div class="dossier-links">
+        <a href="#hire" class="btn btn--cobalt" id="dossierHireBtn">Start a Project</a>
+        <a
+          href="assets/K-M-Shahriar-Alam-Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--outline"
+        >
+          Resume PDF
+        </a>
+      </div>
+
+      <div class="dossier-socials">
+        <a href="https://github.com/shahriaralam465" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/k-m-shahriar-alam-2327a3383/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.facebook.com/k.m.shahriaralamsoikot/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://t.me/soikot51" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="mailto:shahriaralam798@gmail.com">Email</a>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL CASE STUDY MODAL ("More Info" — inspired by multi-view showcase modal) -->
+  <div class="modal-backdrop" id="projectModal" hidden>
+    <div class="modal-shell modal-shell--project">
+      <button type="button" class="modal-close-outer" id="closeProjectModalBtn" aria-label="Close case study">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="modal-card modal-card--project" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+        <div class="project-modal__header">
+          <div>
+            <span class="mono-meta" id="projectModalTag">CASE STUDY</span>
+            <h3 id="projectModalTitle">Project Title</h3>
+          </div>
+          <div class="project-modal__controls">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--cobalt btn--sm" id="projectModalLiveLink">
+              Open Live Site &#8599;
+            </a>
+          </div>
+        </div>
+
+      <div class="case-study-grid">
+        <div class="case-study-visual">
+          <div class="device-mockup device-mockup--modal">
+            <div class="device-mockup__bar">
+              <span class="device-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="device-url" id="projectModalUrl">example.com</span>
+            </div>
+            <div class="project-modal__scroll" id="projectModalScroll">
+              <img src="" alt="" id="projectModalImg" />
+            </div>
+          </div>
+
+          <!-- Multi-view Thumbnail Switcher -->
+          <div class="modal-thumbs" role="group" aria-label="Switch preview framing">
+            <button type="button" class="modal-thumb is-active" data-view="hero">
+              <img src="" alt="Hero fold preview" />
+              <span>Hero Fold</span>
+            </button>
+            <button type="button" class="modal-thumb" data-view="mid">
+              <img src="" alt="Mid sections preview" />
+              <span>Sections View</span>
+            </button>
+            <button type="button" class="modal-thumb" data-view="scroll">
+              <img src="" alt="Full page view" />
+              <span>Full Scroll</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="case-study-details">
+          <div class="case-block">
+            <span class="mono-meta">01 / OVERVIEW</span>
+            <p class="project-modal__desc" id="projectModalDesc"></p>
+          </div>
+
+          <div class="case-two-col">
+            <div class="case-block">
+              <span class="mono-meta">02 / THE PROBLEM &amp; CHALLENGE</span>
+              <p class="project-modal__desc" id="projectModalChallenge"></p>
+            </div>
+
+            <div class="case-block">
+              <span class="mono-meta">03 / SOLUTION &amp; IMPLEMENTATION</span>
+              <p class="project-modal__desc" id="projectModalSolution"></p>
+            </div>
+          </div>
+
+          <div class="case-two-col">
+            <div class="case-block">
+              <span class="mono-meta">04 / SCOPE OF WORK</span>
+              <ul class="check-list case-scope-list" id="projectModalScope"></ul>
+            </div>
+
+            <div class="case-block">
+              <span class="mono-meta">05 / TOOLS &amp; TECH USED</span>
+              <div class="stack-tags case-stack-tags" id="projectModalStack"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
